@@ -564,6 +564,10 @@ class OpenWebUIClient:
             "messages": messages,
             "stream": True,
             "temperature": temperature,
+            "params": {
+                "think": False,
+                "num_ctx": 4096
+            }
         }
         if max_tokens:
             payload["max_tokens"] = max_tokens
@@ -609,7 +613,8 @@ class OpenWebUIClient:
                                     first_token_time = time.time()
                                 
                                 content_chunks.append(content)
-                                tokens_generated += 1  # Approximate: 1 chunk ≈ 1 token
+                                # tokens_generated += 1  # Approximate: 1 chunk ≈ 1 token
+                                tokens_generated += len(content)
                             
                             # Check for finish reason
                             if choices[0].get("finish_reason"):
