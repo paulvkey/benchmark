@@ -195,7 +195,7 @@ class ChatAPIBenchmark(BaseBenchmark):
                         messages=messages,
                         model=chat_config.model,
                         temperature=0.7,
-                        max_tokens=100,  # Keep responses short
+                        max_tokens=4096,
                     )
                     
                     metrics.record_streaming_timing(
@@ -208,7 +208,7 @@ class ChatAPIBenchmark(BaseBenchmark):
                             "user": user_num,
                             "request": req_num,
                             "model": chat_config.model,
-                            "prompt": user_prompt[:50],
+                            "prompt": user_prompt[:4096],
                         },
                     )
                     completed += 1

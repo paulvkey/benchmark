@@ -76,36 +76,37 @@ class ChannelBenchmarkConfig(BaseModel):
 
 class ChatBenchmarkConfig(BaseModel):
     """AI Chat benchmark configuration."""
-    model: str = "gpt-4o-mini"
-    max_concurrent_users: int = 10
-    requests_per_user: int = 5
+    # model: str = "llama3.1:8b"
+    # model: str = "deepseek-r1:8b"
+    model: str = "qwen3:14b"
+    max_concurrent_users: int = 1
+    requests_per_user: int = 10
     sustain_time: int = 60  # seconds
     
     # Auto-scaling configuration
     auto_scale: bool = False  # Enable auto-scaling mode
     user_step_size: int = 10  # Initial users to add per iteration
-    response_time_threshold_ms: int = 1000  # P95 threshold to stop scaling
+    response_time_threshold_ms: int = 10000  # P95 threshold to stop scaling
     max_user_cap: int = 200  # Maximum users to create
     
     # System prompt for cache optimization (identical across all requests)
     system_prompt: str = (
-        "You are a helpful assistant. Provide brief, concise answers. "
-        "Keep responses under 50 words unless asked for more detail."
+        "你是一个全能的助手，回答所有的问题并给出精简且通俗易懂的解释。 "
     )
     
     # Pool of short prompts to maximize OpenAI prompt caching
     # These are designed to be similar enough for caching but varied enough to be realistic
     prompt_pool: List[str] = Field(default_factory=lambda: [
-        "What is 2+2?",
-        "What is the capital of France?",
-        "Name one primary color.",
-        "What is H2O?",
-        "How many days in a week?",
-        "What is the opposite of hot?",
-        "Name a mammal.",
-        "What color is the sky?",
-        "How many legs does a dog have?",
-        "What is the first letter of the alphabet?",
+        "2+2等于几？",
+        "中国的首都是哪个城市？",
+        "天空为什么是蓝色的？",
+        "中国百家姓最核心的是哪几家？",
+        "狗为什么会在晚上叫？",
+        "黄金会在什么情况下涨价？",
+        "狗为什么有四条腿？",
+        "人为什么会生病？",
+        "男女对立是在什么情况下产生的？",
+        "为什么英文只有26和字母，汉字是如何兼容的？",
     ])
 
 
